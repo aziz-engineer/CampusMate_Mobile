@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALL IN ONE — Démo Vidéo Jury (x2)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #090d16;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+    }
+    .header {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid #2563eb;
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .grid {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr;
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .video-container {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      display: block;
+    }
+    .controls-bar {
+      padding: 16px;
+      background: #111827;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .speed-pills {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .speed-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .speed-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .speed-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.5);
+    }
+    .dl-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s;
+    }
+    .dl-btn:hover { transform: translateY(-1px); }
+    .script-panel {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 650px;
+      overflow-y: auto;
+    }
+    .script-panel h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cue {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .cue:hover { background: rgba(255, 255, 255, 0.07); }
+    .cue-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 2px;
+    }
+    .cue-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .cue-speech {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">
+      <h1>ALL IN ONE</h1>
+      <span class="badge">DÉMO VIDÉO JURY (x2)</span>
+    </div>
+    <div style="font-size: 12px; color: #94a3b8;">
+      ISET Béja • Hackathon IA Student Discovery Camp
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Video Player -->
+    <div class="video-container">
+      <video id="demoVideo" controls autoplay loop playsinline>
+        <source src="/videos/all-in-one-demo.webm" type="video/webm">
+        Votre navigateur ne prend pas en charge la balise vidéo.
+      </video>
+      <div class="controls-bar">
+        <div class="speed-pills">
+          <span style="font-size: 12px; color: #94a3b8; margin-right: 4px;">Vitesse :</span>
+          <button class="speed-btn" onclick="setSpeed(1.0)">1.0x</button>
+          <button class="speed-btn" onclick="setSpeed(1.5)">1.5x</button>
+          <button class="speed-btn active" id="btn2x" onclick="setSpeed(2.0)">2.0x ⚡</button>
+        </div>
+        <a class="dl-btn" href="/videos/all-in-one-demo.webm" download="all-in-one-demo.webm">
+          📥 Télécharger la Vidéo (.webm)
+        </a>
+      </div>
+    </div>
+
+    <!-- Pitch Script Companion -->
+    <div class="script-panel">
+      <h3>🎤 Script du Pitch Minuté (Pour parler pendant la vidéo)</h3>
+      <p style="font-size: 12px; color: #64748b;">
+        Vous pouvez cliquer sur chaque point ci-dessous pour caler votre pitch exactement sur la vidéo en vitesse 2x :
+      </p>
+
+      <div class="timeline">
+        <div class="cue" onclick="jumpTo(0)">
+          <div class="cue-time">0:00 - 0:15</div>
+          <div class="cue-title">1. Introduction & Problématique</div>
+          <div class="cue-speech">
+            « Bonjour membres du jury. Aujourd'hui nous vous présentons <strong>ALL IN ONE</strong>, la super-app universitaire IA déployée pour l'ISET Béja. Elle unifie 20 modules essentiels : de la scolarité à la vie de campus jusqu'à l'entrepreneuriat. »
+          </div>
+        </div>
+
+        <div class="cue" onclick="jumpTo(15)">
+          <div class="cue-time">0:15 - 0:30</div>
+          <div class="cue-title">2. Espace Étudiant & Fil du Campus</div>
+          <div class="cue-speech">
+            « L'étudiant accède à son espace sécurisé et retrouve un fil d'actualité académique temps réel, les clubs, et les opportunités de stages sans dispersion. »
+          </div>
+        </div>
+
+        <div class="cue" onclick="jumpTo(30)">
+          <div class="cue-time">0:30 - 0:45</div>
+          <div class="cue-title">3. Assistant IA & RAG Officiel</div>
+          <div class="cue-speech">
+            « Notre assistant IA repose sur un RAG institutionnel vérifié : il cite précisément les règlements et génère des liens directs vers les démarches officielles (attestations, réclamations). »
+          </div>
+        </div>
+
+        <div class="cue" onclick="jumpTo(45)">
+          <div class="cue-time">0:45 - 1:00</div>
+          <div class="cue-title">4. All in One Launchpad (Cours → Startup)</div>
+          <div class="cue-speech">
+            « Innovation clé : le Launchpad transforme directement les cours en compétences validées, projets freelance et Business Model Canvas avec simulateur de rentabilité. »
+          </div>
+        </div>
+
+        <div class="cue" onclick="jumpTo(60)">
+          <div class="cue-time">1:00 - 1:15</div>
+          <div class="cue-title">5. Studio de Création & Housing</div>
+          <div class="cue-speech">
+            « Le Studio IA permet de prototyper un site web en sandbox sécurisée et d'exporter des slides PDF. Enfin, All in One Housing aide les étudiants à trouver un logement vérifié à Béja sans commission. »
+          </div>
+        </div>
+
+        <div class="cue" onclick="jumpTo(75)">
+          <div class="cue-time">1:15 - 1:30</div>
+          <div class="cue-title">6. Modèle B2B2C & Conclusion</div>
+          <div class="cue-speech">
+            « Modèle B2B2C financé par l'université : 100% gratuit pour les étudiants, souverain, sans dépendance coûteuse et prêt pour le déploiement. Merci pour votre attention ! »
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const vid = document.getElementById('demoVideo');
+    // Set 2x playback speed by default
+    vid.playbackRate = 2.0;
+
+    function setSpeed(rate) {
+      vid.playbackRate = rate;
+      document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function jumpTo(sec) {
+      vid.currentTime = sec;
+      vid.play();
+    }
+  </script>
+</body>
+</html>

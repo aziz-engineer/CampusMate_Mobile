@@ -1,0 +1,28 @@
+# Dependencies
+**/node_modules/
+
+# Build & Cache
+**/.next/
+**/.expo/
+**/dist/
+**/out/
+**/build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets & Environment
+**/.env
+**/.env*.local
+!**/.env.example
+
+# Debug & OS
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+*.pem
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
