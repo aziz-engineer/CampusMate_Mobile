@@ -11,6 +11,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.campusmate.mobile",
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#070D1F",

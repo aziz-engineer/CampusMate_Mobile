@@ -2,7 +2,7 @@ import { getAuthToken } from "./storage";
 
 export const API_BASE_URL =
   process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ||
-  "http://192.168.100.5:3000";
+  (__DEV__ ? "http://192.168.100.5:3000" : "https://campusmate-npjy.onrender.com");
 
 export class ApiError extends Error {
   status: number;
